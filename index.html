@@ -371,6 +371,55 @@
     }
     body.edit-mode .remove-item-btn { display: inline; }
 
+    /* ---- RESERVA INFO (texto libre) ---- */
+    .reserva-info { padding: 2px 0 7px; }
+    .reserva-info-title { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 700; color: var(--gold); letter-spacing: .03em; margin-bottom: 5px; }
+    .reserva-list { list-style: none; display: flex; flex-direction: column; gap: 1px; padding: 0; margin-bottom: 7px; }
+    .reserva-list li { font-family: 'Inter', sans-serif; font-size: 8pt; color: var(--cream-dim); padding-left: 14px; position: relative; line-height: 1.65; }
+    .reserva-list li::before { content: '◆'; position: absolute; left: 0; top: 4px; color: var(--gold); font-size: 5pt; }
+    .reserva-info-sub { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 600; color: var(--cream); }
+
+    /* ================================================================
+       PAGE — CARACTERÍSTICAS DE HABITACIONES
+    ================================================================ */
+    .carac-inner {
+      flex: 1; display: flex; flex-direction: column;
+      justify-content: center; padding: 36px 42px;
+    }
+    .carac-label {
+      font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .32em;
+      color: var(--bg); background: var(--gold);
+      display: inline-block; padding: 4px 16px; border-radius: 2px;
+      margin-bottom: 16px; font-weight: 600;
+    }
+    .carac-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 30pt;
+      font-weight: 700; font-style: italic; color: var(--white);
+      line-height: 1.08; margin-bottom: 36px;
+    }
+    .carac-table { width: 100%; border-collapse: collapse; border: 1px solid rgba(212,160,48,.3); border-radius: 8px; overflow: hidden; }
+    .carac-table thead tr { background: var(--gold); }
+    .carac-table th {
+      font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: .22em;
+      color: var(--bg); font-weight: 700; text-transform: uppercase;
+      padding: 13px 20px; text-align: left;
+    }
+    .carac-table th:last-child { text-align: center; width: 60px; }
+    .carac-table td {
+      font-family: 'Inter', sans-serif; font-size: 10pt; color: var(--cream);
+      padding: 17px 20px; border-bottom: 1px solid rgba(212,160,48,.1); line-height: 1.4;
+    }
+    .carac-table tr:last-child td { border-bottom: none; }
+    .carac-table tr:nth-child(even) td { background: rgba(255,255,255,.025); }
+    .carac-td-tipo {
+      font-family: 'Cinzel', serif; font-size: 9pt; font-weight: 700;
+      color: var(--gold); letter-spacing: .08em; white-space: nowrap;
+    }
+    .carac-td-pax {
+      text-align: center; font-family: 'Cormorant Garamond', serif;
+      font-size: 22pt; font-weight: 700; color: var(--white); line-height: 1;
+    }
+
     /* ================================================================
        PAGE 2b — GALERÍA HABITACIONES
     ================================================================ */
@@ -529,9 +578,10 @@
     <h4>Paginas</h4>
     <button class="sidebar-nav-btn" onclick="scrollToPage('page1')">1 — Portada</button>
     <button class="sidebar-nav-btn" onclick="scrollToPage('page2')">2 — Tarifas de Habitaciones</button>
-    <button class="sidebar-nav-btn" onclick="scrollToPage('pageHab')">3 — Galería Habitaciones</button>
-    <button class="sidebar-nav-btn" onclick="scrollToPage('page3')">4 — Instalaciones</button>
-    <button class="sidebar-nav-btn" onclick="scrollToPage('page4')">5 — Terminos y Condiciones</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('pageCarac')">3 — Características</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('pageHab')">4 — Galería Habitaciones</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('page3')">5 — Instalaciones</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('page4')">6 — Terminos y Condiciones</button>
   </div>
   <div class="sidebar-section">
     <h4>Fotos</h4>
@@ -716,7 +766,7 @@
         <div class="svc-tile">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="2"/><path d="M10 8c0-3-1.5-5-3-5a2.5 2.5 0 000 5c1 0 2-.5 3-2"/><path d="M12 10c3 0 5-1.5 5-3a2.5 2.5 0 00-5 0c0 1-.5 2-2 3"/><path d="M10 12c0 3 1.5 5 3 5a2.5 2.5 0 000-5c-1 0-2 .5-3 2"/><path d="M8 10c-3 0-5 1.5-5 3a2.5 2.5 0 005 0c0-1 .5-2 2-3"/></svg>
           <span class="svc-tile-name" data-editable>Piscina</span>
-          <span class="svc-tile-desc" data-editable>Acceso libre todo el día</span>
+          <span class="svc-tile-desc" data-editable>9am – 10pm</span>
         </div>
         <div class="svc-tile">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="5" width="16" height="11" rx="1.5"/><path d="M7 18h6M10 16v2"/><path d="M5 2.5l5 2.5 5-2.5"/></svg>
@@ -748,25 +798,34 @@
 
     <div class="gold-rule"></div>
 
-    <!-- Pago y datos de reserva -->
+    <!-- Datos para reservar (texto libre) -->
+    <div class="reserva-info">
+      <div class="reserva-info-title" data-editable>Los pedidos de reserva deben incluir la siguiente información:</div>
+      <ul class="reserva-list">
+        <li data-editable>Nombre completo del huésped</li>
+        <li data-editable>DNI, Carné de Extranjería o Pasaporte</li>
+        <li data-editable>Celular de contacto</li>
+        <li data-editable>Tipo de habitación</li>
+        <li data-editable>Fechas de entrada y salida</li>
+      </ul>
+      <div class="reserva-info-sub" data-editable>Toda reserva se hace efectiva al depositarse el 50% a los siguientes medios de pago:</div>
+    </div>
+
+    <!-- Dos tarjetas de pago -->
     <div class="payment-row">
-      <div class="payment-card" style="flex:1.2;">
-        <div class="payment-card-header" data-editable>BCP / Transferencia &nbsp;·&nbsp; 50% de adelanto</div>
+      <div class="payment-card" style="flex:1.5;">
+        <div class="payment-card-header" data-editable>Banco de Crédito del Perú (BCP)</div>
         <div class="payment-card-body">
-          <div class="method-detail" data-editable>Cta. Cte. 550-03875919-0-03<br>CCI: 00255010387591900325<br>A nombre de: MADERA LABRADA SAC</div>
-          <div class="method-detail" style="margin-top:5px;" data-editable>Yape: +51 975 464 923 &nbsp;·&nbsp; Saldo cancelado al check-in</div>
+          <div class="method-detail"><span style="color:var(--gold);font-weight:600;">N° de Cuenta:</span> &nbsp;550-03875919-0-03</div>
+          <div class="method-detail"><span style="color:var(--gold);font-weight:600;">CCI:</span> &nbsp;00255010387591900325</div>
+          <div class="method-detail"><span style="color:var(--gold);font-weight:600;">A nombre de:</span> &nbsp;MADERA LABRADA SAC</div>
         </div>
       </div>
       <div class="payment-card" style="flex:1;">
-        <div class="payment-card-header" data-editable>Datos para reservar</div>
-        <div class="payment-card-body">
-          <ul style="list-style:none;display:flex;flex-direction:column;gap:3px;">
-            <li style="font-family:'Inter',sans-serif;font-size:8pt;color:var(--cream-dim);padding-left:12px;position:relative;line-height:1.6;"><span style="position:absolute;left:0;top:4px;color:var(--gold);font-size:5pt;">◆</span>Nombre completo del huésped</li>
-            <li style="font-family:'Inter',sans-serif;font-size:8pt;color:var(--cream-dim);padding-left:12px;position:relative;line-height:1.6;"><span style="position:absolute;left:0;top:4px;color:var(--gold);font-size:5pt;">◆</span>DNI, C.E. o pasaporte</li>
-            <li style="font-family:'Inter',sans-serif;font-size:8pt;color:var(--cream-dim);padding-left:12px;position:relative;line-height:1.6;"><span style="position:absolute;left:0;top:4px;color:var(--gold);font-size:5pt;">◆</span>Celular de contacto</li>
-            <li style="font-family:'Inter',sans-serif;font-size:8pt;color:var(--cream-dim);padding-left:12px;position:relative;line-height:1.6;"><span style="position:absolute;left:0;top:4px;color:var(--gold);font-size:5pt;">◆</span>Tipo de habitación</li>
-            <li style="font-family:'Inter',sans-serif;font-size:8pt;color:var(--cream-dim);padding-left:12px;position:relative;line-height:1.6;"><span style="position:absolute;left:0;top:4px;color:var(--gold);font-size:5pt;">◆</span>Fechas de entrada y salida</li>
-          </ul>
+        <div class="payment-card-header" data-editable>Yape</div>
+        <div class="payment-card-body" style="text-align:center;padding-top:10px;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:19pt;font-weight:700;color:var(--gold-lt);line-height:1;" data-editable>975 464 878</div>
+          <div class="method-detail" style="margin-top:5px;text-align:center;" data-editable>Madera Labrada S.A.C.</div>
         </div>
       </div>
     </div>
@@ -790,7 +849,65 @@
 </div>
 
 <!-- ================================================================
-     PAGE 3 — GALERÍA HABITACIONES
+     PAGE 3 — CARACTERÍSTICAS DE HABITACIONES
+================================================================ -->
+<div class="page" id="pageCarac">
+  <div class="carac-inner">
+    <span class="carac-label" data-editable>Madera Labrada Lodge</span>
+    <div class="carac-title" data-editable>Características<br>de las Habitaciones</div>
+
+    <table class="carac-table">
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Características</th>
+          <th>Pax</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="carac-td-tipo" data-editable>Simple</td>
+          <td data-editable>1 cama de 2 plazas</td>
+          <td class="carac-td-pax" data-editable>1</td>
+        </tr>
+        <tr>
+          <td class="carac-td-tipo" data-editable>Doble</td>
+          <td data-editable>1 cama de 2 plazas + 1 cama de 1½ plaza</td>
+          <td class="carac-td-pax" data-editable>2</td>
+        </tr>
+        <tr>
+          <td class="carac-td-tipo" data-editable>Matrimonial</td>
+          <td data-editable>1 cama de 2 plazas</td>
+          <td class="carac-td-pax" data-editable>2</td>
+        </tr>
+        <tr>
+          <td class="carac-td-tipo" data-editable>Triple</td>
+          <td data-editable>1 cama de 2 plazas + 2 camas de 1½ plaza</td>
+          <td class="carac-td-pax" data-editable>3</td>
+        </tr>
+        <tr>
+          <td class="carac-td-tipo" data-editable>Cuádruple</td>
+          <td data-editable>1 cama de 2 plazas + 3 camas de 1½ plaza</td>
+          <td class="carac-td-pax" data-editable>4</td>
+        </tr>
+        <tr>
+          <td class="carac-td-tipo" data-editable>Quíntuple</td>
+          <td data-editable>1 cama de 2 plazas + 4 camas de 1½ plaza</td>
+          <td class="carac-td-pax" data-editable>5</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="page-footer">
+    <span class="footer-name">MADERA LABRADA LODGE</span>
+    <div class="footer-line"></div>
+    <span class="footer-phone">+51 975 464 923</span>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE 4 — GALERÍA HABITACIONES
 ================================================================ -->
 <div class="page" id="pageHab">
   <div class="p3-header">
