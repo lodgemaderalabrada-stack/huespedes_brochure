@@ -372,6 +372,32 @@
     body.edit-mode .remove-item-btn { display: inline; }
 
     /* ================================================================
+       PAGE 2b — GALERÍA HABITACIONES
+    ================================================================ */
+    .hab-grid {
+      flex: 1; display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 2px; overflow: hidden; background: var(--bg);
+    }
+    .hab-cell { position: relative; overflow: hidden; }
+    .hab-cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hab-label {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+      background: linear-gradient(to top, rgba(4,9,5,.88) 0%, transparent 100%);
+      padding: 18px 10px 7px;
+    }
+    .hab-label-type {
+      font-family: 'Cinzel', serif; font-size: 6.5pt; letter-spacing: .22em;
+      color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 2px;
+    }
+    .hab-label-name {
+      font-family: 'Cormorant Garamond', serif; font-size: 12pt; font-weight: 700;
+      font-style: italic; color: var(--white); line-height: 1.1;
+      text-shadow: 0 1px 6px rgba(0,0,0,.9);
+    }
+
+    /* ================================================================
        PAGE 3 — INSTALACIONES
     ================================================================ */
     .p3-header {
@@ -499,20 +525,30 @@
   <div class="sidebar-section">
     <h4>Paginas</h4>
     <button class="sidebar-nav-btn" onclick="scrollToPage('page1')">1 — Portada</button>
-    <button class="sidebar-nav-btn" onclick="scrollToPage('page2')">2 — Tarifas de Habitaciones</button>
-    <button class="sidebar-nav-btn" onclick="scrollToPage('page3')">3 — Instalaciones</button>
-    <button class="sidebar-nav-btn" onclick="scrollToPage('page4')">4 — Terminos y Condiciones</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('pageHab')">2 — Galería Habitaciones</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('page2')">3 — Tarifas de Habitaciones</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('page3')">4 — Instalaciones</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('page4')">5 — Terminos y Condiciones</button>
   </div>
   <div class="sidebar-section">
     <h4>Fotos</h4>
     <div class="photo-row-item"><span class="photo-row-name">Portada</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgCover')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgCover','Portada')">Ajustar</button></div></div>
-    <div class="photo-row-item"><span class="photo-row-name">Pag 2 — Hero habitacion</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgHeroHab')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgHeroHab','Pag 2 Hero')">Ajustar</button></div></div>
-    <div class="photo-row-item"><span class="photo-row-name">Pag 3 — Habitacion 1</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM1')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM1','Hab. 1')">Ajustar</button></div></div>
-    <div class="photo-row-item"><span class="photo-row-name">Pag 3 — Habitacion 2</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM2')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM2','Hab. 2')">Ajustar</button></div></div>
-    <div class="photo-row-item"><span class="photo-row-name">Pag 3 — Restaurante</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM3')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM3','Restaurante')">Ajustar</button></div></div>
-    <div class="photo-row-item"><span class="photo-row-name">Pag 3 — Piscina 1</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM4')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM4','Piscina 1')">Ajustar</button></div></div>
-    <div class="photo-row-item"><span class="photo-row-name">Pag 3 — Piscina 2</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM5')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM5','Piscina 2')">Ajustar</button></div></div>
-    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — Banner</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgP5banner')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgP5banner','Banner Terms')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 2 — Matrimonial 1</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH1')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH1','Matrimonial 1')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 2 — Matrimonial 2</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH2')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH2','Matrimonial 2')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 2 — Doble 1</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH3')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH3','Doble 1')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 2 — Doble 2</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH4')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH4','Doble 2')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 2 — Doble 3</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH5')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH5','Doble 3')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 2 — Doble Aire</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH6')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH6','Doble Aire')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 2 — Triple</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH7')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH7','Triple')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 2 — Quíntuple 1</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH8')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH8','Quintuple 1')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 2 — Quíntuple 2</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH9')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH9','Quintuple 2')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 3 — Hero habitacion</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgHeroHab')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgHeroHab','Pag 3 Hero')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — Habitacion 1</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM1')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM1','Hab. 1')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — Habitacion 2</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM2')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM2','Hab. 2')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — Restaurante</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM3')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM3','Restaurante')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — Piscina 1</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM4')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM4','Piscina 1')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — Piscina 2</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM5')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM5','Piscina 2')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 5 — Banner</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgP5banner')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgP5banner','Banner Terms')">Ajustar</button></div></div>
   </div>
   <div class="sidebar-section" id="photoAdjSection" style="display:none;">
     <h4>Ajustar encuadre</h4>
@@ -578,7 +614,138 @@
 </div>
 
 <!-- ================================================================
-     PAGE 2 — TARIFAS DE HABITACIONES
+     PAGE 2 — GALERÍA HABITACIONES
+================================================================ -->
+<div class="page" id="pageHab">
+  <div class="p3-header">
+    <span class="p3-header-label" data-editable>Nuestras Habitaciones</span>
+    <span class="p3-header-title" data-editable>Tipos de Habitación</span>
+  </div>
+
+  <div class="hab-grid">
+
+    <!-- Fila 1 -->
+    <div class="hab-cell" id="wrapH1">
+      <img id="imgH1" src="./habitaciones/matrimonial.webp" alt="Habitacion Matrimonial" />
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH1')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH1','Matrimonial 1')">Ajustar</button>
+      </div>
+      <div class="hab-label">
+        <span class="hab-label-type" data-editable>Matrimonial</span>
+        <span class="hab-label-name" data-editable>Cama Queen</span>
+      </div>
+    </div>
+
+    <div class="hab-cell" id="wrapH2">
+      <img id="imgH2" src="./habitaciones/matrimonial2.webp" alt="Habitacion Matrimonial 2" />
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH2')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH2','Matrimonial 2')">Ajustar</button>
+      </div>
+      <div class="hab-label">
+        <span class="hab-label-type" data-editable>Matrimonial</span>
+        <span class="hab-label-name" data-editable>Vista al jardín</span>
+      </div>
+    </div>
+
+    <div class="hab-cell" id="wrapH3">
+      <img id="imgH3" src="./habitaciones/doble.webp" alt="Habitacion Doble" />
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH3')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH3','Doble 1')">Ajustar</button>
+      </div>
+      <div class="hab-label">
+        <span class="hab-label-type" data-editable>Doble</span>
+        <span class="hab-label-name" data-editable>2 Camas individuales</span>
+      </div>
+    </div>
+
+    <!-- Fila 2 -->
+    <div class="hab-cell" id="wrapH4">
+      <img id="imgH4" src="./habitaciones/doble2.webp" alt="Habitacion Doble 2" />
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH4')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH4','Doble 2')">Ajustar</button>
+      </div>
+      <div class="hab-label">
+        <span class="hab-label-type" data-editable>Doble</span>
+        <span class="hab-label-name" data-editable>Balcón privado</span>
+      </div>
+    </div>
+
+    <div class="hab-cell" id="wrapH5">
+      <img id="imgH5" src="./habitaciones/doble3.webp" alt="Habitacion Doble 3" />
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH5')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH5','Doble 3')">Ajustar</button>
+      </div>
+      <div class="hab-label">
+        <span class="hab-label-type" data-editable>Doble</span>
+        <span class="hab-label-name" data-editable>Hamacas incluidas</span>
+      </div>
+    </div>
+
+    <div class="hab-cell" id="wrapH6">
+      <img id="imgH6" src="./habitaciones/dobleconaire.webp" alt="Habitacion Doble con Aire" />
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH6')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH6','Doble Aire')">Ajustar</button>
+      </div>
+      <div class="hab-label">
+        <span class="hab-label-type" data-editable>Doble · Aire Acondicionado</span>
+        <span class="hab-label-name" data-editable>Disponibilidad limitada</span>
+      </div>
+    </div>
+
+    <!-- Fila 3 -->
+    <div class="hab-cell" id="wrapH7">
+      <img id="imgH7" src="./habitaciones/triple.webp" alt="Habitacion Triple" />
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH7')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH7','Triple')">Ajustar</button>
+      </div>
+      <div class="hab-label">
+        <span class="hab-label-type" data-editable>Triple</span>
+        <span class="hab-label-name" data-editable>3 personas</span>
+      </div>
+    </div>
+
+    <div class="hab-cell" id="wrapH8">
+      <img id="imgH8" src="./habitaciones/quintuple.webp" alt="Habitacion Quintuple" />
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH8')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH8','Quintuple 1')">Ajustar</button>
+      </div>
+      <div class="hab-label">
+        <span class="hab-label-type" data-editable>Quíntuple</span>
+        <span class="hab-label-name" data-editable>Ideal para familias</span>
+      </div>
+    </div>
+
+    <div class="hab-cell" id="wrapH9">
+      <img id="imgH9" src="./habitaciones/quintuple2.webp" alt="Habitacion Quintuple 2" />
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH9')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH9','Quintuple 2')">Ajustar</button>
+      </div>
+      <div class="hab-label">
+        <span class="hab-label-type" data-editable>Quíntuple</span>
+        <span class="hab-label-name" data-editable>Hasta 5 personas</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span class="footer-name">MADERA LABRADA LODGE</span>
+    <div class="footer-line"></div>
+    <span class="footer-phone">+51 975 464 923 &nbsp;·&nbsp; +51 975 464 878</span>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE 3 — TARIFAS DE HABITACIONES
 ================================================================ -->
 <div class="page" id="page2">
   <div class="p2-hero">
@@ -1165,7 +1332,7 @@
       var saved = localStorage.getItem('mlh_edit_' + idx);
       if (saved !== null) el.innerHTML = saved;
     });
-    var photoIds = ['imgCover','imgHeroHab','imgM1','imgM2','imgM3','imgM4','imgM5','imgP5banner'];
+    var photoIds = ['imgCover','imgH1','imgH2','imgH3','imgH4','imgH5','imgH6','imgH7','imgH8','imgH9','imgHeroHab','imgM1','imgM2','imgM3','imgM4','imgM5','imgP5banner'];
     photoIds.forEach(function(id) {
       var src = localStorage.getItem(id + '_src');
       if (src) { var img = document.getElementById(id); if (img) img.src = src; }
@@ -1205,7 +1372,7 @@
      GUARDAR VERSIÓN — sube el estado actual a GitHub Pages
   ================================================================ */
   var REPO = 'lodgemaderalabrada-stack/huespedes_brochure';
-  var PHOTO_IDS = ['imgCover','imgHeroHab','imgM1','imgM2','imgM3','imgM4','imgM5','imgP5banner'];
+  var PHOTO_IDS = ['imgCover','imgH1','imgH2','imgH3','imgH4','imgH5','imgH6','imgH7','imgH8','imgH9','imgHeroHab','imgM1','imgM2','imgM3','imgM4','imgM5','imgP5banner'];
 
   function buildSaveHTML() {
     var clone = document.documentElement.cloneNode(true);
