@@ -96,6 +96,14 @@
       border: none; border-radius: 6px; padding: 6px 14px; cursor: pointer; font-weight: 600;
     }
     .btn-pdf:hover { background: var(--gold-lt); }
+    .btn-save {
+      font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: .1em;
+      color: #fff; background: #27ae60;
+      border: none; border-radius: 6px; padding: 6px 14px; cursor: pointer; font-weight: 600;
+      transition: background .2s;
+    }
+    .btn-save:hover { background: #2ecc71; }
+    .btn-save:disabled { opacity: .6; cursor: default; }
 
     /* ---- SIDEBAR ---- */
     .sidebar {
@@ -478,6 +486,7 @@
 <div class="toolbar" id="toolbar">
   <span class="toolbar-logo">ML LODGE</span>
   <button class="btn-edit" id="btnEdit" onclick="toggleEdit()">Editar</button>
+  <button class="btn-save" id="btnSave" onclick="saveVersion()">Guardar versión</button>
   <button class="btn-pdf" onclick="optimizePrint()">Descargar PDF</button>
 </div>
 
@@ -1190,6 +1199,161 @@
     // Renumber
     area.querySelectorAll('.term-num').forEach(function(n, i) { n.textContent = i + 1; });
     termCounter = area.querySelectorAll('.term-item').length;
+  }
+
+  /* ================================================================
+     GUARDAR VERSIÓN — sube el estado actual a GitHub Pages
+  ================================================================ */
+  var REPO = 'lodgemaderalabrada-stack/huespedes_brochure';
+  var PHOTO_IDS = ['imgCover','imgHeroHab','imgM1','imgM2','imgM3','imgM4','imgM5','imgP5banner'];
+
+  function buildSaveHTML() {
+    var clone = document.documentElement.cloneNode(true);
+    var body = clone.querySelector('body');
+
+    // Cerrar modo edición en el clon
+    body.classList.remove('edit-mode');
+    clone.querySelector('#sidebar').classList.remove('open');
+    var btnE = clone.querySelector('#btnEdit');
+    if (btnE) { btnE.textContent = 'Editar'; btnE.classList.remove('active'); }
+    clone.querySelectorAll('[contenteditable]').forEach(function(el) { el.removeAttribute('contenteditable'); });
+
+    // Hornear fotos actuales (src + estilo de ajuste)
+    PHOTO_IDS.forEach(function(id) {
+      var src = document.getElementById(id);
+      var dst = clone.querySelector('#' + id);
+      if (src && dst) {
+        dst.setAttribute('src', src.src);
+        if (src.style.cssText) dst.style.cssText = src.style.cssText;
+      }
+    });
+
+    // Hornear textos editables
+    var srcEls = document.querySelectorAll('[data-editable]');
+    var dstEls = clone.querySelectorAll('[data-editable]');
+    srcEls.forEach(function(el, i) {
+      if (dstEls[i]) dstEls[i].innerHTML = el.innerHTML;
+    });
+
+    // Hornear términos dinámicos
+    var srcTerms = document.getElementById('termsList');
+    var dstTerms = clone.querySelector('#termsList');
+    if (srcTerms && dstTerms) dstTerms.innerHTML = srcTerms.innerHTML;
+
+    // Actualizar termCounter en el script del clon
+    var scripts = clone.querySelectorAll('script');
+    var curCount = document.querySelectorAll('#termsList .term-item').length;
+    scripts.forEach(function(s) {
+      if (s.textContent.indexOf('var termCounter') !== -1) {
+        s.textContent = s.textContent.replace(/var termCounter\s*=\s*\d+;/, 'var termCounter = ' + curCount + ';');
+      }
+    });
+
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  function strToBase64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  async function saveVersion() {
+    var btn = document.getElementById('btnSave');
+    var origText = btn.textContent;
+    btn.disabled = true;
+
+    // Obtener token (pedirlo solo la primera vez)
+    var token = localStorage.getItem('gh_pat');
+    if (!token) {
+      token = prompt('Token de acceso GitHub (se guarda en este navegador):');
+      if (!token) { btn.disabled = false; return; }
+      localStorage.setItem('gh_pat', token.trim());
+      token = token.trim();
+    }
+
+    var headers = { 'Authorization': 'token ' + token, 'Content-Type': 'application/json' };
+    var base = 'https://api.github.com/repos/' + REPO;
+
+    try {
+      btn.textContent = 'Preparando…';
+      var html = buildSaveHTML();
+
+      // 1. Crear blob con el HTML
+      btn.textContent = 'Subiendo…';
+      var blobRes = await fetch(base + '/git/blobs', {
+        method: 'POST', headers: headers,
+        body: JSON.stringify({ content: strToBase64(html), encoding: 'base64' })
+      });
+      if (!blobRes.ok) {
+        var errB = await blobRes.json();
+        // Token inválido → limpiar y pedir de nuevo la próxima vez
+        if (blobRes.status === 401) localStorage.removeItem('gh_pat');
+        throw new Error(errB.message || 'Error creando blob (' + blobRes.status + ')');
+      }
+      var blob = await blobRes.json();
+
+      // 2. HEAD actual
+      var refRes = await fetch(base + '/git/refs/heads/main', { headers: headers });
+      var ref = await refRes.json();
+      var headSha = ref.object.sha;
+
+      // 3. Árbol del commit HEAD
+      var commitRes = await fetch(base + '/git/commits/' + headSha, { headers: headers });
+      var commit = await commitRes.json();
+
+      // 4. Nuevo árbol
+      var treeRes = await fetch(base + '/git/trees', {
+        method: 'POST', headers: headers,
+        body: JSON.stringify({
+          base_tree: commit.tree.sha,
+          tree: [{ path: 'index.html', mode: '100644', type: 'blob', sha: blob.sha }]
+        })
+      });
+      var tree = await treeRes.json();
+
+      // 5. Nuevo commit
+      var now = new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' });
+      var newCommitRes = await fetch(base + '/git/commits', {
+        method: 'POST', headers: headers,
+        body: JSON.stringify({
+          message: 'Brochure actualizado desde editor web — ' + now,
+          tree: tree.sha,
+          parents: [headSha]
+        })
+      });
+      var newCommit = await newCommitRes.json();
+
+      // 6. Actualizar rama main
+      var patchRes = await fetch(base + '/git/refs/heads/main', {
+        method: 'PATCH', headers: headers,
+        body: JSON.stringify({ sha: newCommit.sha })
+      });
+      if (!patchRes.ok) throw new Error('Error actualizando rama');
+
+      // Limpiar localStorage (los valores ya están en el HTML publicado)
+      document.querySelectorAll('[data-editable]').forEach(function(el, idx) {
+        localStorage.removeItem('mlh_edit_' + idx);
+      });
+      PHOTO_IDS.forEach(function(id) {
+        localStorage.removeItem(id + '_src');
+        localStorage.removeItem(id + '_adj');
+      });
+
+      btn.textContent = '¡Publicado!';
+      btn.style.background = '#16a085';
+      setTimeout(function() {
+        btn.textContent = origText;
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 4000);
+
+    } catch(e) {
+      alert('No se pudo guardar:\n' + e.message);
+      btn.textContent = origText;
+      btn.disabled = false;
+    }
   }
 </script>
 </body>
