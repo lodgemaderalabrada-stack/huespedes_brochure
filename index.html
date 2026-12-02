@@ -300,31 +300,31 @@
     }
 
     /* rate tables */
-    .rate-tables { display: flex; gap: 10px; }
+    .rate-tables { display: flex; gap: 12px; }
     .rate-table { flex: 1; border: 1px solid rgba(212,160,48,0.28); border-radius: 8px; overflow: hidden; }
     .rate-table-header {
       background: rgba(212,160,48,0.12); border-bottom: 1px solid rgba(212,160,48,0.22);
-      padding: 10px 14px; display: flex; align-items: center; gap: 8px;
+      padding: 13px 18px; display: flex; align-items: center; gap: 10px;
     }
-    .rate-table-header-title { font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; font-weight: 600; }
-    .rate-table-subnote { font-family: 'Inter', sans-serif; font-size: 6.5pt; color: var(--cream-dim); margin-top: 2px; }
-    .rate-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .rate-table-header-title { font-family: 'Cinzel', serif; font-size: 9pt; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; font-weight: 600; }
+    .rate-table-subnote { font-family: 'Inter', sans-serif; font-size: 7.5pt; color: var(--cream-dim); margin-top: 3px; }
+    .rate-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; border-bottom: 1px solid rgba(255,255,255,0.04); }
     .rate-row:last-child { border-bottom: none; }
-    .rate-row-type { font-family: 'Inter', sans-serif; font-size: 8.5pt; color: var(--cream); }
-    .rate-row-type small { font-size: 7.5pt; color: var(--cream-dim); }
-    .rate-row-price { font-family: 'Cormorant Garamond', serif; font-size: 20pt; font-weight: 700; color: var(--gold-lt); line-height: 1; }
-    .rate-row-price sup { font-size: 9pt; color: var(--gold); vertical-align: super; }
+    .rate-row-type { font-family: 'Inter', sans-serif; font-size: 10pt; color: var(--cream); }
+    .rate-row-type small { font-size: 8.5pt; color: var(--cream-dim); }
+    .rate-row-price { font-family: 'Cormorant Garamond', serif; font-size: 26pt; font-weight: 700; color: var(--gold-lt); line-height: 1; }
+    .rate-row-price sup { font-size: 11pt; color: var(--gold); vertical-align: super; }
 
     /* service tiles */
     .services-heading {
-      font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 700;
+      font-family: 'Inter', sans-serif; font-size: 8.5pt; font-weight: 700;
       letter-spacing: .24em; color: var(--gold); text-transform: uppercase;
-      text-align: center; margin-bottom: 9px;
+      text-align: center; margin-bottom: 10px;
     }
-    .services-tiles { display: grid; grid-template-columns: repeat(4,1fr); gap: 7px; }
+    .services-tiles { display: grid; grid-template-columns: repeat(4,1fr); gap: 9px; }
     .svc-tile {
       border: 1px solid rgba(212,160,48,0.25); border-radius: 8px;
-      padding: 10px 8px 9px; text-align: center;
+      padding: 14px 10px 12px; text-align: center;
       background: linear-gradient(160deg, rgba(255,255,255,.025), rgba(212,160,48,.05));
       position: relative; overflow: hidden;
     }
@@ -332,9 +332,9 @@
       content: ''; position: absolute; top: 0; left: 15%; right: 15%; height: 2px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
-    .svc-tile svg { display: block; margin: 0 auto 5px; }
-    .svc-tile-name { font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 700; color: var(--white); display: block; letter-spacing: .04em; }
-    .svc-tile-desc { font-family: 'Inter', sans-serif; font-size: 6.5pt; font-weight: 400; color: var(--cream-dim); line-height: 1.35; display: block; margin-top: 2px; }
+    .svc-tile svg { display: block; margin: 0 auto 7px; }
+    .svc-tile-name { font-family: 'Inter', sans-serif; font-size: 8.5pt; font-weight: 700; color: var(--white); display: block; letter-spacing: .04em; }
+    .svc-tile-desc { font-family: 'Inter', sans-serif; font-size: 7.5pt; font-weight: 400; color: var(--cream-dim); line-height: 1.35; display: block; margin-top: 3px; }
 
     /* payment */
     .payment-row { display: flex; gap: 10px; }
@@ -350,11 +350,11 @@
 
     /* checkin — 5 columns */
     .checkin-strip { display: grid; grid-template-columns: repeat(5,1fr); border: 1px solid rgba(212,160,48,.22); border-radius: 8px; overflow: hidden; }
-    .ci-cell { text-align: center; padding: 8px 6px; border-right: 1px solid rgba(212,160,48,.14); }
+    .ci-cell { text-align: center; padding: 14px 8px; border-right: 1px solid rgba(212,160,48,.14); }
     .ci-cell:last-child { border-right: none; }
-    .ci-label { font-family: 'Cinzel', serif; font-size: 6.5pt; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 4px; font-weight: 600; }
-    .ci-value { font-family: 'Cormorant Garamond', serif; font-size: 15pt; font-weight: 700; color: var(--white); line-height: 1; }
-    .ci-note { font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 400; color: var(--cream-dim); display: block; margin-top: 2px; }
+    .ci-label { font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: .15em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 6px; font-weight: 600; }
+    .ci-value { font-family: 'Cormorant Garamond', serif; font-size: 20pt; font-weight: 700; color: var(--white); line-height: 1; }
+    .ci-note { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 400; color: var(--cream-dim); display: block; margin-top: 3px; }
 
     /* add/remove buttons */
     .add-item-btn {
@@ -378,6 +378,72 @@
     .reserva-list li { font-family: 'Inter', sans-serif; font-size: 8pt; color: var(--cream-dim); padding-left: 14px; position: relative; line-height: 1.65; }
     .reserva-list li::before { content: '◆'; position: absolute; left: 0; top: 4px; color: var(--gold); font-size: 5pt; }
     .reserva-info-sub { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 600; color: var(--cream); }
+
+    /* ================================================================
+       PAGE — RESERVA Y MEDIOS DE PAGO
+    ================================================================ */
+    .reserva-page-inner {
+      flex: 1; display: flex; flex-direction: column;
+      padding: 36px 44px 24px; gap: 20px; overflow: hidden;
+    }
+    .reserva-page-header { flex-shrink: 0; }
+    .reserva-page-label {
+      font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .32em;
+      color: var(--bg); background: var(--gold);
+      display: inline-block; padding: 4px 16px; border-radius: 2px;
+      margin-bottom: 12px; font-weight: 600;
+    }
+    .reserva-page-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 34pt;
+      font-weight: 700; font-style: italic; color: var(--white); line-height: 1.08;
+    }
+    .reserva-bloque { flex-shrink: 0; }
+    .reserva-bloque-titulo {
+      font-family: 'Inter', sans-serif; font-size: 10.5pt; font-weight: 700;
+      color: var(--gold); letter-spacing: .02em; margin-bottom: 12px;
+    }
+    .reserva-lista-grande { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+    .reserva-lista-grande li {
+      font-family: 'Inter', sans-serif; font-size: 10pt; color: var(--cream);
+      padding-left: 20px; position: relative; line-height: 1.6;
+    }
+    .reserva-lista-grande li::before {
+      content: '◆'; position: absolute; left: 0; top: 5px;
+      color: var(--gold); font-size: 6pt;
+    }
+    .reserva-pago-aviso {
+      font-family: 'Cormorant Garamond', serif; font-size: 16pt; font-weight: 600;
+      font-style: italic; color: var(--white); line-height: 1.4;
+      border-left: 3px solid var(--gold); padding-left: 18px; flex-shrink: 0;
+    }
+    .reserva-pago-cards { display: flex; gap: 16px; flex-shrink: 0; }
+    .pago-card {
+      flex: 1; border: 1px solid rgba(212,160,48,.3); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .pago-card-header {
+      background: rgba(212,160,48,.12); border-bottom: 1px solid rgba(212,160,48,.22);
+      padding: 12px 18px; font-family: 'Cinzel', serif; font-size: 9pt;
+      font-weight: 700; letter-spacing: .15em; color: var(--gold);
+      text-transform: uppercase; text-align: center;
+    }
+    .pago-card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .pago-detail { display: flex; flex-direction: column; gap: 2px; }
+    .pago-label {
+      font-family: 'Cinzel', serif; font-size: 6.5pt; letter-spacing: .18em;
+      color: var(--gold); text-transform: uppercase; font-weight: 600;
+    }
+    .pago-value {
+      font-family: 'Inter', sans-serif; font-size: 10pt; color: var(--cream); font-weight: 500;
+    }
+    .pago-card-yape { flex: 0.65; }
+    .pago-yape-num {
+      font-family: 'Cormorant Garamond', serif; font-size: 30pt;
+      font-weight: 700; color: var(--gold-lt); line-height: 1; margin-bottom: 8px;
+    }
+    .pago-yape-titular {
+      font-family: 'Inter', sans-serif; font-size: 9pt; color: var(--cream-dim);
+    }
 
     /* ================================================================
        PAGE — CARACTERÍSTICAS DE HABITACIONES
@@ -577,11 +643,12 @@
   <div class="sidebar-section">
     <h4>Paginas</h4>
     <button class="sidebar-nav-btn" onclick="scrollToPage('page1')">1 — Portada</button>
-    <button class="sidebar-nav-btn" onclick="scrollToPage('page2')">2 — Tarifas de Habitaciones</button>
-    <button class="sidebar-nav-btn" onclick="scrollToPage('pageCarac')">3 — Características</button>
-    <button class="sidebar-nav-btn" onclick="scrollToPage('pageHab')">4 — Galería Habitaciones</button>
-    <button class="sidebar-nav-btn" onclick="scrollToPage('page3')">5 — Instalaciones</button>
-    <button class="sidebar-nav-btn" onclick="scrollToPage('page4')">6 — Terminos y Condiciones</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('page2')">2 — Tarifas</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('pageReserva')">3 — Reserva y Pago</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('pageCarac')">4 — Características</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('pageHab')">5 — Galería Habitaciones</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('page3')">6 — Instalaciones</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('page4')">7 — Términos y Condiciones</button>
   </div>
   <div class="sidebar-section">
     <h4>Fotos</h4>
@@ -796,47 +863,13 @@
       </div>
     </div>
 
-    <div class="gold-rule"></div>
-
-    <!-- Datos para reservar (texto libre) -->
-    <div class="reserva-info">
-      <div class="reserva-info-title" data-editable>Los pedidos de reserva deben incluir la siguiente información:</div>
-      <ul class="reserva-list">
-        <li data-editable>Nombre completo del huésped</li>
-        <li data-editable>DNI, Carné de Extranjería o Pasaporte</li>
-        <li data-editable>Celular de contacto</li>
-        <li data-editable>Tipo de habitación</li>
-        <li data-editable>Fechas de entrada y salida</li>
-      </ul>
-      <div class="reserva-info-sub" data-editable>Toda reserva se hace efectiva al depositarse el 50% a los siguientes medios de pago:</div>
-    </div>
-
-    <!-- Dos tarjetas de pago -->
-    <div class="payment-row">
-      <div class="payment-card" style="flex:1.5;">
-        <div class="payment-card-header" data-editable>Banco de Crédito del Perú (BCP)</div>
-        <div class="payment-card-body">
-          <div class="method-detail"><span style="color:var(--gold);font-weight:600;">N° de Cuenta:</span> &nbsp;550-03875919-0-03</div>
-          <div class="method-detail"><span style="color:var(--gold);font-weight:600;">CCI:</span> &nbsp;00255010387591900325</div>
-          <div class="method-detail"><span style="color:var(--gold);font-weight:600;">A nombre de:</span> &nbsp;MADERA LABRADA SAC</div>
-        </div>
-      </div>
-      <div class="payment-card" style="flex:1;">
-        <div class="payment-card-header" data-editable>Yape</div>
-        <div class="payment-card-body" style="text-align:center;padding-top:10px;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:19pt;font-weight:700;color:var(--gold-lt);line-height:1;" data-editable>975 464 878</div>
-          <div class="method-detail" style="margin-top:5px;text-align:center;" data-editable>Madera Labrada S.A.C.</div>
-        </div>
-      </div>
-    </div>
-
     <!-- Check-in strip -->
     <div class="checkin-strip">
       <div class="ci-cell"><span class="ci-label">Check-In</span><span class="ci-value" data-editable>2:00 pm</span></div>
       <div class="ci-cell"><span class="ci-label">Check-Out</span><span class="ci-value" data-editable>12:00 pm</span></div>
-      <div class="ci-cell"><span class="ci-label">Niños 0-3 años</span><span class="ci-value" style="font-size:12pt;" data-editable>Libre</span></div>
-      <div class="ci-cell"><span class="ci-label">Early Check-In</span><span class="ci-value" style="font-size:12pt;" data-editable>S/ 60</span><span class="ci-note">adicional</span></div>
-      <div class="ci-cell"><span class="ci-label">Late Check-Out</span><span class="ci-value" style="font-size:12pt;" data-editable>S/ 60</span><span class="ci-note">adicional</span></div>
+      <div class="ci-cell"><span class="ci-label">Niños 0–3 años</span><span class="ci-value" style="font-size:14pt;" data-editable>No pagan</span></div>
+      <div class="ci-cell"><span class="ci-label">Early Check-In</span><span class="ci-value" data-editable>S/ 60</span><span class="ci-note">adicional</span></div>
+      <div class="ci-cell"><span class="ci-label">Late Check-Out</span><span class="ci-value" data-editable>S/ 60</span><span class="ci-note">adicional</span></div>
     </div>
 
   </div>
@@ -849,7 +882,67 @@
 </div>
 
 <!-- ================================================================
-     PAGE 3 — CARACTERÍSTICAS DE HABITACIONES
+     PAGE 3 — RESERVA Y MEDIOS DE PAGO
+================================================================ -->
+<div class="page" id="pageReserva">
+  <div class="reserva-page-inner">
+
+    <!-- Encabezado -->
+    <div class="reserva-page-header">
+      <span class="reserva-page-label" data-editable>Madera Labrada Lodge</span>
+      <div class="reserva-page-title" data-editable>Información<br>para Reservar</div>
+    </div>
+
+    <div class="gold-rule"></div>
+
+    <!-- Datos que debe incluir -->
+    <div class="reserva-bloque">
+      <div class="reserva-bloque-titulo" data-editable>Los pedidos de reserva deben incluir la siguiente información:</div>
+      <ul class="reserva-lista-grande">
+        <li data-editable>Nombre completo del huésped</li>
+        <li data-editable>DNI, Carné de Extranjería o Pasaporte</li>
+        <li data-editable>Celular de contacto</li>
+        <li data-editable>Tipo de habitación</li>
+        <li data-editable>Fechas de entrada y salida</li>
+      </ul>
+    </div>
+
+    <div class="gold-rule"></div>
+
+    <!-- Texto de pago destacado -->
+    <div class="reserva-pago-aviso" data-editable>
+      Toda reserva se hace efectiva al depositarse el 50% del monto cotizado a los siguientes medios de pago:
+    </div>
+
+    <!-- Tarjetas de pago -->
+    <div class="reserva-pago-cards">
+      <div class="pago-card">
+        <div class="pago-card-header" data-editable>Banco de Crédito del Perú (BCP)</div>
+        <div class="pago-card-body">
+          <div class="pago-detail"><span class="pago-label">N° de Cuenta</span><span class="pago-value" data-editable>550-03875919-0-03</span></div>
+          <div class="pago-detail"><span class="pago-label">CCI</span><span class="pago-value" data-editable>00255010387591900325</span></div>
+          <div class="pago-detail"><span class="pago-label">A nombre de</span><span class="pago-value" data-editable>Madera Labrada SAC</span></div>
+        </div>
+      </div>
+      <div class="pago-card pago-card-yape">
+        <div class="pago-card-header" data-editable>Yape</div>
+        <div class="pago-card-body" style="display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;">
+          <div class="pago-yape-num" data-editable>975 464 878</div>
+          <div class="pago-yape-titular" data-editable>Madera Labrada S.A.C.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <span class="footer-name">MADERA LABRADA LODGE</span>
+    <div class="footer-line"></div>
+    <span class="footer-phone">+51 975 464 923</span>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE 4 — CARACTERÍSTICAS DE HABITACIONES
 ================================================================ -->
 <div class="page" id="pageCarac">
   <div class="carac-inner">
