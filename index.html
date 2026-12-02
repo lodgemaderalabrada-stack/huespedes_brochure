@@ -202,7 +202,7 @@
       padding: 0 18px; display: flex; align-items: center; justify-content: space-between;
       background: rgba(0,0,0,.3);
     }
-    .footer-name { font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .18em; color: var(--gold-lt); }
+    .footer-name { font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .18em; color: var(--gold-lt); font-weight: 600; }
     .footer-line { width: 1px; height: 12px; background: rgba(212,160,48,.35); }
     .footer-phone { font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 400; color: var(--cream-dim); }
 
@@ -226,7 +226,7 @@
       padding: 0 26px; border-bottom: 1px solid rgba(212,160,48,.22);
       background: rgba(4,9,5,.42);
     }
-    .cover-topbar-name { font-family: 'Cinzel', serif; font-size: 10pt; letter-spacing: .34em; color: var(--gold); text-transform: uppercase; }
+    .cover-topbar-name { font-family: 'Cinzel', serif; font-size: 10pt; letter-spacing: .34em; color: var(--gold); text-transform: uppercase; font-weight: 700; }
     .cover-topbar-loc { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 400; letter-spacing: .12em; color: var(--cream-dim); }
     .cover-main {
       flex: 1; display: flex; flex-direction: column;
@@ -269,7 +269,7 @@
     }
     .cover-contact-item { padding: 15px 10px; text-align: center; border-right: 1px solid rgba(212,160,48,.18); }
     .cover-contact-item:last-child { border-right: none; }
-    .contact-label { font-family: 'Cinzel', serif; font-size: 6.5pt; letter-spacing: .25em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 6px; }
+    .contact-label { font-family: 'Cinzel', serif; font-size: 6.5pt; letter-spacing: .25em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 6px; font-weight: 600; }
     .contact-value { font-family: 'Inter', sans-serif; font-size: 9pt; font-weight: 400; color: var(--cream); line-height: 1.65; }
 
     /* ================================================================
@@ -306,7 +306,7 @@
       background: rgba(212,160,48,0.12); border-bottom: 1px solid rgba(212,160,48,0.22);
       padding: 10px 14px; display: flex; align-items: center; gap: 8px;
     }
-    .rate-table-header-title { font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; }
+    .rate-table-header-title { font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; font-weight: 600; }
     .rate-table-subnote { font-family: 'Inter', sans-serif; font-size: 6.5pt; color: var(--cream-dim); margin-top: 2px; }
     .rate-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); }
     .rate-row:last-child { border-bottom: none; }
@@ -352,7 +352,7 @@
     .checkin-strip { display: grid; grid-template-columns: repeat(5,1fr); border: 1px solid rgba(212,160,48,.22); border-radius: 8px; overflow: hidden; }
     .ci-cell { text-align: center; padding: 8px 6px; border-right: 1px solid rgba(212,160,48,.14); }
     .ci-cell:last-child { border-right: none; }
-    .ci-label { font-family: 'Cinzel', serif; font-size: 6.5pt; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 4px; }
+    .ci-label { font-family: 'Cinzel', serif; font-size: 6.5pt; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 4px; font-weight: 600; }
     .ci-value { font-family: 'Cormorant Garamond', serif; font-size: 15pt; font-weight: 700; color: var(--white); line-height: 1; }
     .ci-note { font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 400; color: var(--cream-dim); display: block; margin-top: 2px; }
 
@@ -390,6 +390,7 @@
     .hab-label-type {
       font-family: 'Cinzel', serif; font-size: 6.5pt; letter-spacing: .22em;
       color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 2px;
+      font-weight: 600;
     }
     .hab-label-name {
       font-family: 'Cormorant Garamond', serif; font-size: 12pt; font-weight: 700;
@@ -478,8 +479,8 @@
       border-bottom: 1px solid rgba(212,160,48,.1);
     }
     .term-num {
-      font-family: 'Cormorant Garamond', serif; font-size: 22pt; font-weight: 400;
-      color: rgba(212,160,48,.55); line-height: 1; flex-shrink: 0; width: 26px; text-align: right;
+      font-family: 'Cormorant Garamond', serif; font-size: 22pt; font-weight: 700;
+      color: rgba(212,160,48,.70); line-height: 1; flex-shrink: 0; width: 26px; text-align: right;
     }
     .term-body { flex: 1; }
     .term-title {
@@ -494,6 +495,7 @@
     .social-title {
       font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: .28em;
       color: var(--gold); text-transform: uppercase; text-align: center; margin-bottom: 8px;
+      font-weight: 600;
     }
     .social-grid {
       display: grid; grid-template-columns: repeat(5,1fr);
@@ -502,7 +504,7 @@
     .social-cell svg { display: block; margin: 0 auto 4px; }
     .social-cell { text-align: center; padding: 8px 4px; border-right: 1px solid rgba(212,160,48,.14); }
     .social-cell:last-child { border-right: none; }
-    .social-cell-label { font-family: 'Cinzel', serif; font-size: 5.5pt; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 3px; }
+    .social-cell-label { font-family: 'Cinzel', serif; font-size: 5.5pt; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 3px; font-weight: 600; }
     .social-cell-value { font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 500; color: var(--white); line-height: 1.4; }
   </style>
 </head>
