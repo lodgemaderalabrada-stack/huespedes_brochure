@@ -666,7 +666,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 <div class="toolbar" id="toolbar">
   <span class="toolbar-logo">ML LODGE</span>
   <button class="btn-edit" id="btnEdit" onclick="toggleEdit()">Editar</button>
-  <button class="btn-save" id="btnSave" onclick="saveVersion()">Guardar</button>
+  <button class="btn-save" id="btnSave" onclick="saveVersion()" style="">Guardar</button>
   <button class="btn-pdf" onclick="optimizePrint()">Descargar PDF</button>
 </div>
 
@@ -741,9 +741,9 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 
   <div class="cover-main">
     <div class="cover-glass-card">
-      <div class="cover-badge" data-editable="">Lodge Ecológico &nbsp;·&nbsp; Tarapoto, Peru</div>
+      <div class="cover-badge" data-editable="">Lodge Ecológico &nbsp;·&nbsp; Tarapoto, Perú</div>
       <div class="cover-title" data-editable="">Información de<br>Habitaciones</div>
-      <div class="cover-tagline" data-editable="">Tarifas segun capacidad</div>
+      <div class="cover-tagline" data-editable="">Tarifas según capacidad</div>
       <div class="gold-rule-short"></div>
     </div>
   </div>
@@ -801,23 +801,23 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Simple <small>(1 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>140</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>140</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Doble / Matrimonial <small>(2 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>220</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>220</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Triple <small>(3 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>260</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>260</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Cuádruple <small>(4 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>300</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>300</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Quíntuple <small>(5 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>340</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>340</div>
         </div>
       </div>
 
@@ -832,19 +832,19 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Simple <small>(1 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>180</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>180</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Doble / Matrimonial <small>(2 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>260</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>260</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Triple <small>(3 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>300</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>300</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Cuádruple <small>(4 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>340</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>340</div>
         </div>
       </div>
     </div>
@@ -934,7 +934,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     <div class="reserva-bloque">
       <div class="reserva-bloque-titulo" data-editable="">Los pedidos de reserva deben incluir la siguiente información:</div>
       <ul class="reserva-lista-grande">
-        <li data-editable="">Nombre completo del huésped</li>
+        <li data-editable="">Madera Labrada S.A.C</li>
         <li data-editable="">DNI, Carné de Extranjería o Pasaporte</li>
         <li data-editable="">Celular de contacto</li>
         <li data-editable="">Tipo de habitación</li>
@@ -1225,7 +1225,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     <div class="term-item">
       <span class="term-num">1</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Incluye la reserva</span>
+        <span class="term-title" data-editable="" contenteditable="true">Incluye la reserva</span>
         <span class="term-desc" data-editable="" contenteditable="true">Desayuno continental, cóctel de bienvenida, refresco para niños, acceso a piscina e instalaciones del Lodge. Todas las habitaciones incluyen agua fría-caliente, TV cable LED 32", baño privado, WiFi y hamacas en balcón.</span>
       </div>
       <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
@@ -1233,7 +1233,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     <div class="term-item">
       <span class="term-num">2</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Check-in y Check-out</span>
+        <span class="term-title" data-editable="" contenteditable="true">Check-in y Check-out</span>
         <span class="term-desc" data-editable="" contenteditable="true">Ingreso: 2:00 p.m. · Salida: 12:00 p.m. Early check-in o late check-out sujeto a disponibilidad; costo adicional S/ 60 por habitación.</span>
       </div>
       <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
@@ -1241,7 +1241,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     <div class="term-item">
       <span class="term-num">3</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Reserva y pago</span>
+        <span class="term-title" data-editable="" contenteditable="true">Reserva y pago</span>
         <span class="term-desc" data-editable="" contenteditable="true">Se requiere 50% de adelanto por BCP (Cta. 550-03875919-0-03 / CCI: 00255010387591900325 / A nombre de: Madera Labrada SAC) o Yape. Saldo cancelado al check-in. Al depositar en agente u otra ciudad, cubrir la comisión por depósito.</span>
       </div>
       <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
@@ -1249,7 +1249,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     <div class="term-item">
       <span class="term-num">4</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Confirmación</span>
+        <span class="term-title" data-editable="" contenteditable="true">Confirmación</span>
         <span class="term-desc" data-editable="" contenteditable="true">La reserva se confirma únicamente al notificar el voucher de transferencia o depósito al establecimiento. Sin notificación, la reserva no queda validada.</span>
       </div>
       <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
@@ -1257,7 +1257,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     <div class="term-item">
       <span class="term-num">5</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Niños</span>
+        <span class="term-title" data-editable="" contenteditable="true">Niños</span>
         <span class="term-desc" data-editable="" contenteditable="true">De 0 a 3 años: libre de pago compartiendo cama con sus padres (requiere documento de identidad). De 4 a 17 años: se considera adulto y paga tarifa completa.</span>
       </div>
       <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
@@ -1265,7 +1265,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     <div class="term-item">
       <span class="term-num">6</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Cancelaciones</span>
+        <span class="term-title" data-editable="" contenteditable="true">Cancelaciones</span>
         <span class="term-desc" data-editable="" contenteditable="true">Cancelación por cualquier motivo no aplica devolución del depósito. Si el huésped no se presenta en la fecha reservada sin comunicación previa, el depósito no es reembolsable.</span>
       </div>
       <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
@@ -1273,7 +1273,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     <div class="term-item">
       <span class="term-num">7</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Reprogramación</span>
+        <span class="term-title" data-editable="" contenteditable="true">Reprogramación</span>
         <span class="term-desc" data-editable="" contenteditable="true">Solo por motivos de salud con documentación requerida. Cambio de fecha: máximo 1 vez dentro del año, con 30 días de anticipación.</span>
       </div>
       <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
@@ -1281,7 +1281,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     <div class="term-item">
       <span class="term-num">8</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Normas y responsabilidades</span>
+        <span class="term-title" data-editable="" contenteditable="true">Normas y responsabilidades</span>
         <span class="term-desc" data-editable="" contenteditable="true">El huésped debe cuidar las instalaciones. Daños a mobiliario, equipos u objetos del establecimiento serán cobrados antes de la salida. Silencio a partir de las 10:00 p.m.</span>
       </div>
       <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
@@ -1289,7 +1289,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     <div class="term-item">
       <span class="term-num">9</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Privacidad y aceptación</span>
+        <span class="term-title" data-editable="" contenteditable="true">Privacidad y aceptación</span>
         <span class="term-desc" data-editable="" contenteditable="true">Datos personales tratados con confidencialidad según Ley N.° 29733. Al confirmar la reserva, el huésped acepta en su totalidad los presentes Términos y Condiciones.</span>
       </div>
       <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
@@ -1657,7 +1657,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
      GUARDAR VERSIÓN — sube el estado actual a GitHub Pages
   ================================================================ */
   var REPO = 'lodgemaderalabrada-stack/huespedes_brochure';
-  var PHOTO_IDS = ['imgCover','imgH1','imgH2','imgH3','imgH4','imgH5','imgH6','imgH7','imgH8','imgH9','imgHeroHab','imgM1','imgM2','imgM3','imgM4','imgM5','imgP5banner'];
+  var PHOTO_IDS = ["imgCover","imgH1","imgH2","imgH3","imgH4","imgH5","imgH6","imgH7","imgH8","imgH9","imgHeroHab","imgM1","imgM2","imgM3","imgM4","imgM5","imgP5banner"];
 
   function buildSaveHTML() {
     var clone = document.documentElement.cloneNode(true);
