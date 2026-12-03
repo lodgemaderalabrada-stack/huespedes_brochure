@@ -65,6 +65,16 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
       .page { margin: 0 !important; box-shadow: none !important; break-after: page; page-break-after: always; }
       .page:last-of-type { break-after: auto; page-break-after: auto; }
       .add-item-btn, .remove-item-btn, .remove-photo-btn, .add-photo-btn { display: none !important; }
+      /* Forzar colores exactos en bandas doradas */
+      .cover-badge, .p5-banner-label {
+        background: #D4A030 !important;
+        color: #060E08 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      /* Forzar color del header superior */
+      .cover-topbar-name { color: #D4A030 !important; }
+      .cover-topbar-loc  { color: #D4B870 !important; }
     }
 
     /* ---- EDIT MODE ---- */
@@ -249,6 +259,8 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
       font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: .34em;
       color: var(--bg);
       background: var(--gold);
+      font-weight: 600;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
       padding: 5px 20px; border-radius: 2px;
       display: inline-block;
       margin-bottom: 18px;
@@ -564,6 +576,8 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     .p5-banner-label {
       font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .3em;
       color: var(--bg); background: var(--gold);
+      font-weight: 600;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
       display: inline-block; padding: 3px 12px; border-radius: 2px;
       margin-bottom: 10px;
     }
