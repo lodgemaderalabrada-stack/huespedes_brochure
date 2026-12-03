@@ -1566,6 +1566,8 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     clone.querySelector('#sidebar').classList.remove('open');
     var btnE = clone.querySelector('#btnEdit');
     if (btnE) { btnE.textContent = 'Editar'; btnE.classList.remove('active'); }
+    var btnS = clone.querySelector('#btnSave');
+    if (btnS) { btnS.textContent = 'Guardar'; btnS.disabled = false; }
     clone.querySelectorAll('[contenteditable]').forEach(function(el) { el.removeAttribute('contenteditable'); });
 
     // Hornear fotos actuales (src + estilo de ajuste)
